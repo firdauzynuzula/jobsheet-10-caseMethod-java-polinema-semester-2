@@ -10,7 +10,7 @@ Lakukan modifikasi program dengan menambahkan method baru bernama **LihatAkhir**
 
 ### 1. Penambahan method `LihatAkhir` pada class `AntrianLayanan`
 
-Method `LihatAkhir` digunakan untuk menampilkan data mahasiswa yang berada pada posisi paling belakang dalam antrian (`rear`). Cara kerjanya mirip dengan method `lihatTerdepan`, namun yang ditampilkan adalah `data[rear]`, bukan `data[front]`.
+Method `LihatAkhir` fungsinya untuk nampilin data mahasiswa di posisi paling belakang antrian (`rear`). Cara kerjanya mirip `lihatTerdepan`, bedanya yang diakses `data[rear]`, bukan `data[front]`.
 
 ```java
 public void LihatAkhir() {
@@ -24,15 +24,13 @@ public void LihatAkhir() {
 }
 ```
 
-**Penjelasan:**
-- Pertama, dilakukan pengecekan apakah antrian kosong dengan `isEmpty()`. Jika kosong, ditampilkan pesan "Antrian kosong."
-- Jika tidak kosong, tampilkan data mahasiswa pada indeks `rear` yang merupakan elemen paling belakang queue, dengan memanggil method `tampilkanData()` dari objek `Mahasiswa` tersebut.
+Pertama dicek dulu apakah antrian kosong pakai `isEmpty()`. Kalau kosong, langsung tampil pesan "Antrian kosong." Kalau nggak, data mahasiswa di indeks `rear` ditampilkan lewat `tampilkanData()`.
 
 ---
 
 ### 2. Penambahan menu pada class `LayananAkademikSIAKAD`
 
-Pada method `main`, tambahkan baris menu baru `"6. Cek Antrian paling belakang"` dan tambahkan `case 6` pada `switch-case` untuk memanggil method `LihatAkhir()`.
+Di method `main`, tambahkan menu `"6. Cek Antrian paling belakang"` dan `case 6` di switch-case untuk manggil `LihatAkhir()`.
 
 ```java
 do {
@@ -98,4 +96,4 @@ Mahasiswa paling belakang: NIM - NAMA - PRODI - KELAS
 
 ### Kesimpulan
 
-Dengan adanya method `LihatAkhir`, pengguna dapat melihat data mahasiswa terakhir yang masuk ke antrian, melengkapi method `lihatTerdepan` yang menampilkan mahasiswa pertama. Hal ini berguna pada situasi nyata, misalnya untuk mengetahui siapa pengantri terakhir atau berapa lama waktu yang dibutuhkan untuk menyelesaikan seluruh antrian.
+Dengan tambahan `LihatAkhir`, sekarang ada dua sisi yang bisa dicek: depan lewat `lihatTerdepan` dan belakang lewat `LihatAkhir`. Ini berguna di situasi nyata, misalnya buat tau siapa yang antri paling terakhir atau estimasi waktu tunggu keseluruhan antrian.
